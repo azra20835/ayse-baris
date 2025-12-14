@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Barışalım mı Ayşe?</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+h1 {
+    color: #6a0572;
+}
+
+button {
+    padding: 12px 22px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+#no {
+    background: #ffd6e0;
+}
+
+.heart {
+    position: fixed;
+    bottom: 0;
+    font-size: 22px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Barışalım mı Ayse? 💞</h1>
+    <button id="yes" onclick="hearts('Evet')">Evet 💖</button>
+    <button id="no" onclick="hearts('Hayır')">Hayır 🙈</button>
+</div>
+
+<script>
+function hearts(answer) {
+    for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💞";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+
+    if (answer === "Evet") {
+        setTimeout(() => {
+            alert("🥹💖 Çok mutlu oldum Ayse, iyi ki varsın");
+        }, 500);
+    } else {
+        setTimeout(() => {
+            alert(" Tamam sen bilirsin ama her zaman burdayım 💞");
+        }, 500);
+    }
+}
+</script>
+
+</body>
+</html>
